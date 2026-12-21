@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge | Browse Projects</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: #1e293b;
+            display: flex;
+            min-height: 100vh;
+            padding: 20px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .dashboard-container {
+            display: flex;
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 1280px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            min-height: 780px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background-color: #0b132b;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 24px;
+        }
+
+        .sidebar-top {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        .logo-icon {
+            background-color: #6366f1;
+            padding: 8px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-card-sidebar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+        }
+
+        .profile-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #6366f1;
+        }
+
+        .profile-info h3 {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .profile-info p {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        /* Nav Menu */
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            list-style: none;
+        }
+
+        .nav-item a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 14px;
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 10px;
+            transition: all 0.2s;
+        }
+
+        .nav-item a:hover, .nav-item a.active {
+            background-color: #6366f1;
+            color: #ffffff;
+        }
+
+        .sidebar-bottom {
+            border-top: 1px solid #1e293b;
+            padding-top: 16px;
+        }
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: #f43f5e;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px 14px;
+            border-radius: 10px;
+            transition: background 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: rgba(244, 63, 94, 0.1);
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: #f8fafc;
+        }
+
+        /* Top Header */
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 36px;
+            border-bottom: 1px solid #e2e8f0;
+            background: #ffffff;
+        }
+
+        .search-bar {
+            position: relative;
+            width: 420px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 10px 16px 10px 40px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+
+        .search-bar input:focus {
+            border-color: #6366f1;
+            background-color: #ffffff;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .notif-badge {
+            position: relative;
+            background: #f1f5f9;
+            padding: 8px;
+            border-radius: 50%;
+            cursor: pointer;
+            color: #475569;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .notif-dot {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 7px;
+            height: 7px;
+            background-color: #f43f5e;
+            border-radius: 50%;
+        }
+
+        .user-profile-header img {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid #cbd5e1;
+        }
+
+        /* Dashboard Body */
+        .dashboard-body {
+            padding: 32px 36px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        /* Filter Controls */
+        .filters-row {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .filter-select {
+            padding: 11px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            background-color: #ffffff;
+            color: #334155;
+            font-size: 14px;
+            outline: none;
+            cursor: pointer;
+            flex: 1;
+            max-width: 220px;
+        }
+
+        .filter-select:focus {
+            border-color: #6366f1;
+        }
+
+        .btn-search-filter {
+            background-color: #5856e9;
+            color: white;
+            border: none;
+            padding: 11px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-search-filter:hover {
+            background-color: #4f46e5;
+        }
+
+        /* Projects List Grid */
+        .projects-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .project-card-item {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 22px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+
+        .project-left-info {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+        }
+
+        .project-thumb {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            background-color: #e0f2fe;
+            color: #0284c7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .project-info-text h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+
+        .tag-badge {
+            display: inline-block;
+            background-color: #e0f2fe;
+            color: #0284c7;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .project-desc {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .project-meta-info {
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+            color: #475569;
+            font-weight: 500;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-view-details {
+            background-color: #5856e9;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s;
+            flex-shrink: 0;
+        }
+
+        .btn-view-details:hover {
+            background-color: #4f46e5;
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+            }
+            .filters-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .filter-select {
+                max-width: 100%;
+            }
+            .project-card-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <div class="logo-area">
+                    <div class="logo-icon">
+                        <svg width="20" height="20" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                    </div>
+                    SkillBridge
+                </div>
+
+                <!-- Profile Card inside Sidebar -->
+                <div class="profile-card-sidebar">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Ayesha Khan" class="profile-avatar">
+                    <div class="profile-info">
+                        <h3>Ayesha Khan</h3>
+                        <p>Fullstack Developer</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Menu -->
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="dashboard-user.html"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> Dashboard</a></li>
+                    <li class="nav-item"><a href="profile.html"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> My Profile</a></li>
+                    <li class="nav-item"><a href="skills.html"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> My Skills</a></li>
+                    <li class="nav-item"><a href="portfolio.html"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> Portfolio</a></li>
+                    <!-- Active Browse Projects Link -->
+                    <li class="nav-item"><a href="browse-projects.html" class="active"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Browse Projects</a></li>
+                    
+                    <li class="nav-item"><a href="proposals.html"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> My Proposals</a></li>
+                    <li class="nav-item"><a href="reviews.html"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Reviews & Ratings</a></li>
+                    
+                    <li><a href="payments.html"><i data-lucide="wallet" size="18"></i> Payments & Wallet</a></li>
+                </ul>
+            </div>
+
+            <!-- Sidebar Bottom Logout -->
+            <div class="sidebar-bottom">
+                <a href="index1.html" class="logout-btn">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Navigation Header -->
+            <header class="top-header">
+                <div class="search-bar">
+                    <span class="search-icon">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    </span>
+                    <input type="text" placeholder="Search projects...">
+                </div>
+
+                <div class="header-right">
+                    <div class="notif-badge">
+                        <a href="notifications.html">
+                        <span class="notif-dot"></span>
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                        </a>
+                    </div>
+                    <div class="user-profile-header">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Ayesha Khan">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content Body -->
+            <div class="dashboard-body">
+                <h1 class="page-title">Browse Projects</h1>
+
+                <!-- Filter Controls Row -->
+                <div class="filters-row">
+                    <select class="filter-select">
+                        <option>All Categories</option>
+                        <option>Web Development</option>
+                        <option>Graphic Design</option>
+                    </select>
+                    <select class="filter-select">
+                        <option>Budget Range</option>
+                        <option>₹1,000 - ₹5,000</option>
+                        <option>₹5,000 - ₹15,000</option>
+                    </select>
+                    <select class="filter-select">
+                        <option>Deadline</option>
+                        <option>Less than 5 days</option>
+                        <option>1 week or more</option>
+                    </select>
+                    <button class="btn-search-filter">Search</button>
+                </div>
+
+                <!-- Projects List -->
+                <div class="projects-list">
+                    <!-- Project 1 -->
+                    <div class="project-card-item">
+                        <div class="project-left-info">
+                            <div class="project-thumb">
+                                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                            </div>
+                            <div class="project-info-text">
+                                <h3>E-commerce Website Development</h3>
+                                <span class="tag-badge">Web Development</span>
+                                <p class="project-desc">Build a modern e-commerce website with payment integration.</p>
+                                <div class="project-meta-info">
+                                    <span class="meta-item">
+                                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                        ₹5,000 - ₹15,000
+                                    </span>
+                                    <span class="meta-item">
+                                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                        7 days
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="project-details.html" class="btn-view-details">View Details</a>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="project-card-item">
+                        <div class="project-left-info">
+                            <div class="project-thumb" style="background-color: #ffedd5; color: #c2410c;">
+                                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+                            </div>
+                            <div class="project-info-text">
+                                <h3>Social Media Post Designs</h3>
+                                <span class="tag-badge" style="background-color: #ffedd5; color: #c2410c;">Graphic Design</span>
+                                <p class="project-desc">Need 20 engaging social media posts for Instagram.</p>
+                                <div class="project-meta-info">
+                                    <span class="meta-item">
+                                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                        ₹1,500 - ₹2,500
+                                    </span>
+                                    <span class="meta-item">
+                                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                        5 days
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="#" class="btn-view-details">View Details</a>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="project-card-item">
+                        <div class="project-left-info">
+                            <div class="project-thumb">
+                                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                            </div>
+                            <div class="project-info-text">
+                                <h3>Academic Website (HTML/CSS)</h3>
+                                <span class="tag-badge">Web Development</span>
+                                <p class="project-desc">Simple academic website with multiple pages.</p>
+                                <div class="project-meta-info">
+                                    <span class="meta-item">
+                                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                        ₹3,000 - ₹5,000
+                                    </span>
+                                    <span class="meta-item">
+                                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                        4 days
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="#" class="btn-view-details">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+<script>
+  // Logout functionality 
+  const logoutBtn = document.querySelector('a[href*="Logout"], .logout-btn');
+  if (logoutBtn) {
+      logoutBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          localStorage.removeItem('skillbridge_user'); // Clear session
+          window.location.href = 'homepage.html'; // Send back to home/join page
+      });
+  }
+
+  // Handle "Apply" or "Close" project buttons on dashboard/details
+  document.querySelectorAll('.btn-apply, .btn-close').forEach(button => {
+      button.addEventListener('click', function() {
+          alert('Action executed successfully!');
+          // Add your logic here (e.g., remove card or update status)
+      });
+  });
+</script>
+</body>
+</html>

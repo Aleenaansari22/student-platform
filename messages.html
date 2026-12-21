@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages - SkillBridge</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #f4f6fa;
+            color: #1e293b;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar Styling (Fixed & Scrollable) */
+        .sidebar {
+            width: 260px;
+            background-color: #0f172a;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 24px 16px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+            font-weight: 700;
+            padding: 0 12px 24px;
+            color: #ffffff;
+        }
+
+        .brand i {
+            color: #6366f1;
+        }
+
+        .user-profile-mini {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+
+        .user-profile-mini img {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .user-info h4 {
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .online-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .user-info p {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 2px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+        }
+
+        .nav-links a.active {
+            background: linear-gradient(90deg, #4f46e5, #3b82f6);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 10px;
+            transition: 0.2s;
+            margin-top: auto;
+        }
+
+        .logout-btn:hover {
+            background-color: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            margin-left: 260px;
+            flex: 1;
+            padding: 20px 28px;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-shrink: 0;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 8px 16px;
+            width: 340px;
+            gap: 10px;
+            color: #64748b;
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 14px;
+            color: #1e293b;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .notif-btn {
+            position: relative;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #475569;
+        }
+
+        .notif-badge {
+            position: absolute;
+            top: 7px;
+            right: 8px;
+            width: 7px;
+            height: 7px;
+            background: #ef4444;
+            border-radius: 50%;
+        }
+
+        .top-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e2e8f0;
+        }
+
+        /* Messaging Layout Container (Locked to Screen Height) */
+        .messaging-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            flex: 1;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+            min-height: 0; /* Crucial for CSS grid flex overflow */
+        }
+
+        /* Left Contact List Panel */
+        .chat-list-panel {
+            border-right: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            background: #fafafc;
+            overflow: hidden;
+        }
+
+        .chat-list-header {
+            padding: 18px 20px;
+            font-size: 17px;
+            font-weight: 700;
+            color: #0f172a;
+            border-bottom: 1px solid #e2e8f0;
+            flex-shrink: 0;
+        }
+
+        .chat-contacts {
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            cursor: pointer;
+            transition: background 0.15s;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .contact-item:hover {
+            background: #f1f5f9;
+        }
+
+        .contact-item.active {
+            background: #eef2ff;
+            border-left: 4px solid #4f46e5;
+        }
+
+        .contact-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .contact-name-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3px;
+        }
+
+        .contact-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .contact-time {
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        .contact-preview {
+            font-size: 12px;
+            color: #64748b;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Right Chat Window Panel */
+        .chat-window {
+            display: flex;
+            flex-direction: column;
+            background: #ffffff;
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        .chat-header {
+            padding: 14px 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+            background: #ffffff;
+        }
+
+        .chat-header img {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .chat-header-info h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .chat-header-info p {
+            font-size: 12px;
+            color: #10b981;
+        }
+
+        /* Chat Body / Messages */
+        .chat-body {
+            flex: 1;
+            padding: 20px 24px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            background: #f8fafc;
+        }
+
+        .message-bubble {
+            max-width: 60%;
+            padding: 12px 16px;
+            border-radius: 14px;
+            font-size: 14px;
+            line-height: 1.5;
+            position: relative;
+        }
+
+        .message-bubble.incoming {
+            background: #ffffff;
+            color: #1e293b;
+            align-self: flex-start;
+            border: 1px solid #e2e8f0;
+            border-bottom-left-radius: 4px;
+        }
+
+        .message-bubble.outgoing {
+            background: #4f46e5;
+            color: #ffffff;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message-time {
+            font-size: 10px;
+            margin-top: 4px;
+            text-align: right;
+            opacity: 0.8;
+        }
+
+        /* Chat Footer / Input */
+        .chat-footer {
+            padding: 14px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #ffffff;
+            flex-shrink: 0;
+        }
+
+        .chat-footer input {
+            flex: 1;
+            padding: 10px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            outline: none;
+            font-size: 14px;
+            background: #f8fafc;
+        }
+
+        .chat-footer input:focus {
+            border-color: #4f46e5;
+            background: #ffffff;
+        }
+
+        .send-btn {
+            background: #4f46e5;
+            color: #ffffff;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.2s;
+            flex-shrink: 0;
+        }
+
+        .send-btn:hover {
+            background: #4338ca;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div>
+            <div class="brand">
+                <i data-lucide="graduation-cap"></i>
+                <span>SkillBridge</span>
+            </div>
+
+            <div class="user-profile-mini">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Ayesha Khan">
+                <div class="user-info">
+                    <h4>Ayesha Khan <span class="online-dot"></span></h4>
+                    <p>Student • BCA 3rd Year</p>
+                </div>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="dashboard-user.html"><i data-lucide="layout-dashboard" size="18"></i> Dashboard</a></li>
+                <li><a href="profile.html"><i data-lucide="user" size="18"></i> My Profile</a></li>
+                <li><a href="skills.html"><i data-lucide="settings" size="18"></i> My Skills</a></li>
+                <li><a href="portfolio.html"><i data-lucide="folder" size="18"></i> Portfolio</a></li>
+                <li><a href="browse-proj-user.html"><i data-lucide="search" size="18"></i> Browse Projects</a></li>
+                <li><a href="proposals.html"><i data-lucide="file-text" size="18"></i> My Proposals</a></li>
+                <li><a href="messages.html" class="active"><i data-lucide="message-square" size="18"></i> My Messages</a></li>
+                <li><a href="reviews.html"><i data-lucide="star" size="18"></i> Reviews & Ratings</a></li>
+                <li><a href="payments.html"><i data-lucide="wallet" size="18"></i> Payments & Wallet</a></li>
+            </ul>
+        </div>
+
+        <a href="homepage.html" class="logout-btn" id="logoutBtn">
+            <i data-lucide="log-out" size="18"></i> Logout
+        </a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="search-box">
+                <i data-lucide="search" size="18"></i>
+                <input type="text" placeholder="Search messages, projects, or people...">
+            </div>
+            <div class="top-actions">
+                <a href="notifications.html" style="text-decoration: none;">
+                    <button class="notif-btn" title="Notifications">
+                        <i data-lucide="bell" size="18"></i>
+                        <span class="notif-badge"></span>
+                    </button>
+                </a>
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Profile" class="top-avatar">
+            </div>
+        </div>
+
+        <!-- Messaging Interface -->
+        <div class="messaging-container">
+            <!-- Left Contact List -->
+            <div class="chat-list-panel">
+                <div class="chat-list-header">Messages</div>
+                <div class="chat-contacts">
+                    <div class="contact-item active">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Rahul Mehta" class="contact-avatar">
+                        <div class="contact-info">
+                            <div class="contact-name-row">
+                                <span class="contact-name">Rahul Mehta</span>
+                                <span class="contact-time">10:42 AM</span>
+                            </div>
+                            <div class="contact-preview">Ayesha, when can you deliver the frontend files?</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80" alt="Sneha Kapoor" class="contact-avatar">
+                        <div class="contact-info">
+                            <div class="contact-name-row">
+                                <span class="contact-name">Sneha Kapoor</span>
+                                <span class="contact-time">Yesterday</span>
+                            </div>
+                            <div class="contact-preview">Thanks for updating the portfolio site layout!</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80" alt="Vikram Sharma" class="contact-avatar">
+                        <div class="contact-info">
+                            <div class="contact-name-row">
+                                <span class="contact-name">Vikram Sharma</span>
+                                <span class="contact-time">3 days ago</span>
+                            </div>
+                            <div class="contact-preview">Let's connect on the database schema setup.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Active Chat Window -->
+            <div class="chat-window">
+                <div class="chat-header">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Rahul Mehta">
+                    <div class="chat-header-info">
+                        <h3>Rahul Mehta</h3>
+                        <p>● Active Now</p>
+                    </div>
+                </div>
+
+                <div class="chat-body" id="chatBody">
+                    <div class="message-bubble incoming">
+                        Hi Ayesha, I saw your proposal for the Website Development project. Great portfolio!
+                        <div class="message-time">10:30 AM</div>
+                    </div>
+                    <div class="message-bubble outgoing">
+                        Thank you Rahul! I'm ready to start right away and can deliver clean code within 12 days.
+                        <div class="message-time">10:35 AM</div>
+                    </div>
+                    <div class="message-bubble incoming">
+                        Ayesha, when can you deliver the frontend files?
+                        <div class="message-time">10:42 AM</div>
+                    </div>
+                </div>
+
+                <div class="chat-footer">
+                    <input type="text" id="messageInput" placeholder="Type your message..." />
+                    <button class="send-btn" id="sendBtn">
+                        <i data-lucide="send" size="18"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Auto-scroll chat body to bottom on load
+        const chatBody = document.getElementById('chatBody');
+        chatBody.scrollTop = chatBody.scrollHeight;
+
+        // Send message interaction
+        const sendBtn = document.getElementById('sendBtn');
+        const messageInput = document.getElementById('messageInput');
+
+        function sendMessage() {
+            const text = messageInput.value.trim();
+            if (text !== '') {
+                const bubble = document.createElement('div');
+                bubble.className = 'message-bubble outgoing';
+                bubble.innerHTML = `${text}<div class="message-time">Just now</div>`;
+                chatBody.appendChild(bubble);
+                messageInput.value = '';
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }
+        }
+
+        sendBtn.addEventListener('click', sendMessage);
+        messageInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Logout redirect
+        document.getElementById('logoutBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            localStorage.removeItem('skillbridge_user');
+            window.location.href = 'homepage.html';
+        });
+    </script>
+</body>
+</html>

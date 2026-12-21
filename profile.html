@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge | User Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: #1e293b;
+            display: flex;
+            min-height: 100vh;
+            padding: 20px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .dashboard-container {
+            display: flex;
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 1280px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            min-height: 780px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background-color: #0b132b;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 24px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-top {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        .logo-icon {
+            background-color: #6366f1;
+            padding: 8px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-card-sidebar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+        }
+
+        .profile-avatar-sm {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #6366f1;
+        }
+
+        .profile-info h3 {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .profile-info p {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        /* Nav Menu */
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            list-style: none;
+        }
+
+        .nav-item a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 14px;
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 10px;
+            transition: all 0.2s;
+        }
+
+        .nav-item a:hover, .nav-item a.active {
+            background-color: #6366f1;
+            color: #ffffff;
+        }
+
+        .sidebar-bottom {
+            border-top: 1px solid #1e293b;
+            padding-top: 16px;
+        }
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: #f43f5e;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px 14px;
+            border-radius: 10px;
+            transition: background 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: rgba(244, 63, 94, 0.1);
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: #f8fafc;
+            overflow-y: auto;
+        }
+
+        /* Banner Header */
+        .profile-banner {
+            height: 180px;
+            background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+            position: relative;
+        }
+
+        /* Profile Header Details Section */
+        .profile-details-header {
+            background: #ffffff;
+            padding: 0 40px 24px 40px;
+            border-bottom: 1px solid #e2e8f0;
+            position: relative;
+        }
+
+        .profile-header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            position: relative;
+            margin-top: -65px;
+            margin-bottom: 20px;
+        }
+
+        .profile-avatar-large {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 4px solid #ffffff;
+            object-fit: cover;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            background: #ffffff;
+        }
+
+        .profile-action-buttons {
+            display: flex;
+            gap: 12px;
+            padding-bottom: 10px;
+        }
+
+        .btn-message {
+            background-color: #ffffff;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s;
+        }
+
+        .btn-message:hover {
+            background-color: #f8fafc;
+        }
+
+        .btn-hire {
+            background-color: #5856e9;
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s;
+        }
+
+        .btn-hire:hover {
+            background-color: #4f46e5;
+        }
+
+        .profile-name-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 4px;
+        }
+
+        .profile-name-row h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .verified-badge {
+            background-color: #d1fae5;
+            color: #059669;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .profile-title-text {
+            font-size: 15px;
+            color: #64748b;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .profile-meta-info {
+            display: flex;
+            gap: 24px;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .meta-info-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Profile Tabs */
+        .profile-tabs {
+            display: flex;
+            gap: 32px;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 0 40px;
+            background: #ffffff;
+        }
+
+        .profile-tab {
+            padding: 14px 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: #64748b;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .profile-tab.active {
+            color: #5856e9;
+        }
+
+        .profile-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #5856e9;
+        }
+
+        /* Profile Body Content */
+        .profile-body-content {
+            padding: 32px 40px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+        }
+
+        .content-card-box {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+            margin-bottom: 24px;
+        }
+
+        .card-heading {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 12px;
+        }
+
+        .card-description {
+            font-size: 14px;
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        /* Skills Pills */
+        .skills-pills-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag-pill {
+            background-color: #f1f5f9;
+            color: #334155;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Portfolio Images Grid */
+        .portfolio-thumbs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .portfolio-thumb-img {
+            width: 100%;
+            height: 90px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 1px solid #e2e8f0;
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+            }
+            .profile-header-flex {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+                margin-top: -50px;
+            }
+            .profile-body-content {
+                grid-template-columns: 1fr;
+            }
+            .portfolio-thumbs-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <div class="logo-area">
+                    <div class="logo-icon">
+                        <svg width="20" height="20" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                    </div>
+                    SkillBridge
+                </div>
+
+                <!-- Profile Card inside Sidebar -->
+                <div class="profile-card-sidebar">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Ayesha Khan" class="profile-avatar-sm">
+                    <div class="profile-info">
+                        <h3>Ayesha Khan</h3>
+                        <p>Fullstack Developer</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Menu -->
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="dashboard-user.html"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> Dashboard</a></li>
+                    <!-- Active My Profile Link -->
+                    <li class="nav-item"><a href="profile.html" class="active"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> My Profile</a></li>
+                    <li class="nav-item"><a href="skills.html"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> My Skills</a></li>
+                    <li class="nav-item"><a href="portfolio.html"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> Portfolio</a></li>
+                    <li class="nav-item"><a href="browse-proj-user.html"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Browse Projects</a></li>
+                    
+                    <li class="nav-item"><a href="proposals.html"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> My Proposals</a></li>
+                    <li class="nav-item"><a href="reviews.html"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Reviews & Ratings</a></li>
+                    <li><a href="payments.html"><i data-lucide="wallet" size="18"></i> Payments & Wallet</a></li>
+                </ul>
+            </div>
+
+            <!-- Sidebar Bottom Logout -->
+            <div class="sidebar-bottom">
+                <a href="index1.html" class="logout-btn">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Banner Image -->
+            <div class="profile-banner"></div>
+
+            <!-- Header Info Section -->
+            <div class="profile-details-header">
+                <div class="profile-header-flex">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" alt="Ayesha Khan" class="profile-avatar-large">
+                    <div class="profile-action-buttons">
+                        <button class="btn-message">
+                            <a href="messages.html" >
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                            Message
+                            </a>
+                        </button>
+                        <button class="btn-hire">
+                            <a href="hire-me.html">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                            Hire Me
+                            </a>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="profile-name-row">
+                    <h1>Ayesha Khan</h1>
+                    <span class="verified-badge">
+                        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Verified
+                    </span>
+                </div>
+                <div class="profile-title-text">Web Developer</div>
+                
+                <div class="profile-meta-info">
+                    <div class="meta-info-item">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        Jaipur, India
+                    </div>
+                    <div class="meta-info-item">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        Joined 2 months ago
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Navigation Tabs -->
+            <div class="profile-tabs">
+                <a href="#" class="profile-tab active">About</a>
+                <a href="skills.html" class="profile-tab">Skills</a>
+                <a href="portfolio.html" class="profile-tab">Portfolio</a>
+                <a href="reviews.html" class="profile-tab">Reviews</a>
+            </div>
+
+            <!-- Profile Body Content Area -->
+            <div class="profile-body-content">
+                <!-- Left Column -->
+                <div>
+                    <div class="content-card-box">
+                        <h2 class="card-heading">About Me</h2>
+                        <p class="card-description">
+                            Passionate web developer with a strong interest in creating user-friendly and responsive websites. Skilled in HTML, CSS, JavaScript, PHP and MySQL.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div>
+                    <!-- Skills Box -->
+                    <div class="content-card-box">
+                        <a href="skills.html">
+                        <h2 class="card-heading">Skills</h2>
+                        </a>
+                        <div class="skills-pills-wrap">
+                            <span class="skill-tag-pill">HTML</span>
+                            <span class="skill-tag-pill">CSS</span>
+                            <span class="skill-tag-pill">JavaScript</span>
+                            <span class="skill-tag-pill">PHP</span>
+                            <span class="skill-tag-pill">MySQL</span>
+                            <span class="skill-tag-pill">WordPress</span>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio Box -->
+                    <div class="content-card-box">
+                        <a href="portfolio.html">
+                        <h2 class="card-heading">Portfolio</h2>
+                        </a>
+                        <div class="portfolio-thumbs-grid">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=300&q=80" alt="Portfolio 1" class="portfolio-thumb-img">
+                            <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=300&q=80" alt="Portfolio 2" class="portfolio-thumb-img">
+                            <img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&w=300&q=80" alt="Portfolio 3" class="portfolio-thumb-img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+ 
+    <script>
+  // Logout functionality
+  const logoutBtn = document.querySelector('a[href*="Logout"], .logout-btn');
+  if (logoutBtn) {
+      logoutBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          localStorage.removeItem('skillbridge_user'); // Clear session
+          window.location.href = 'homepage.html'; // Send back to home/join page
+      });
+  }
+
+  // Handle "Apply" or "Close" project buttons on dashboard/details
+  document.querySelectorAll('.btn-apply, .btn-close').forEach(button => {
+      button.addEventListener('click', function() {
+          alert('Action executed successfully!');
+          // Add your logic here (e.g., remove card or update status)
+      });
+  });
+</script>
+    
+    
+</body>
+</html>
